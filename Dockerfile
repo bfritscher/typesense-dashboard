@@ -19,6 +19,8 @@ RUN npm run build
 FROM caddy:2-alpine
 ARG PUBLIC_PATH
 WORKDIR /srv
+# Pick up Alpine package security fixes released after the base image was built.
+RUN apk upgrade --no-cache
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 COPY --from=builder /app/dist/spa/ .${PUBLIC_PATH}
